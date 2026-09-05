@@ -1,0 +1,195 @@
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-14 21:41:20"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-14 21:41:20"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-14 21:41:20"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-14 21:41:20"}
+{"level":"error","message":"MongoDB connection failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017","timestamp":"2026-03-14 21:41:25"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-14 17:28:10"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-14 17:28:10"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-14 17:28:10"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-14 17:28:10"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-14 17:28:10"}
+{"level":"info","message":"[SEED] Demo account created: demo@studyflow.app","timestamp":"2026-03-14 17:28:11"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-14 17:30:24"}
+{"level":"info","message":"[PORTAL] Connect attempt for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-14 17:31:12"}
+{"level":"info","message":"[SCRAPER] Starting full scrape for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-14 17:31:12"}
+{"level":"info","message":"[SCRAPER] Fetching login page","timestamp":"2026-03-14 17:31:12","url":"https://ecampus.psgtech.ac.in/studzone"}
+{"level":"info","message":"[SCRAPER] Posting login","timestamp":"2026-03-14 17:31:12","username":"25PT20"}
+{"cookieCount":1,"finalUrl":"https://ecampus.psgtech.ac.in/studzone/Home/Menu","level":"info","message":"[SCRAPER] Login success","timestamp":"2026-03-14 17:31:14"}
+{"level":"info","message":"[SCRAPER] Login successful. Fetching all pages in parallel...","timestamp":"2026-03-14 17:31:14"}
+{"level":"info","message":"[SCRAPER] Marks: 8 subjects scraped (3 lab, 5 theory)","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Timetable: 27 sessions scraped","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Subjects: 9 courses scraped","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Exam timetable: 5 exams scraped","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Attendance scraping disabled — returning empty array","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Parsed: marks=8, timetable=27, subjects=9, exams=5","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Synced 27 timetable sessions to DB","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Synced 9 subjects to DB","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Synced 8 CA marks into subjects","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[SCRAPER] Auto-created 5 exam countdown entries","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"[PORTAL] Connect success for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-14 17:31:17"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-14 17:48:17"}
+{"level":"info","message":"[PORTAL] Disconnected userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-14 17:50:59"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-15 05:05:52"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-15 05:05:52"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-15 05:05:52"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-15 05:05:52"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-15 05:05:52"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-15 05:05:52"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-15 05:06:27"}
+{"level":"info","message":"[PORTAL] Connect attempt for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-15 05:07:01"}
+{"level":"info","message":"[SCRAPER] Starting full scrape for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-15 05:07:01"}
+{"level":"info","message":"[SCRAPER] Fetching login page","timestamp":"2026-03-15 05:07:01","url":"https://ecampus.psgtech.ac.in/studzone"}
+{"level":"info","message":"[SCRAPER] Posting login","timestamp":"2026-03-15 05:07:01","username":"25PD12"}
+{"cookieCount":1,"finalUrl":"https://ecampus.psgtech.ac.in/studzone/Home/Menu","level":"info","message":"[SCRAPER] Login success","timestamp":"2026-03-15 05:07:01"}
+{"level":"info","message":"[SCRAPER] Login successful. Fetching all pages in parallel...","timestamp":"2026-03-15 05:07:01"}
+{"level":"info","message":"[SCRAPER] Marks: 8 subjects scraped (3 lab, 5 theory)","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Timetable: 28 sessions scraped","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Subjects: 9 courses scraped","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Exam timetable: 5 exams scraped","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Attendance scraping disabled — returning empty array","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Parsed: marks=8, timetable=28, subjects=9, exams=5","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Synced 28 timetable sessions to DB","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Synced 9 subjects to DB","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Synced 8 CA marks into subjects","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[SCRAPER] Auto-created 5 exam countdown entries","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"[PORTAL] Connect success for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-15 05:07:04"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-18 16:59:31"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-18 16:59:31"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-18 16:59:31"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-18 16:59:31"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-18 16:59:31"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-18 16:59:31"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-18 16:59:48"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-18 18:30:17"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-18 18:30:17"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-18 18:30:17"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-18 18:30:17"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-18 18:30:17"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-18 18:30:17"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-18 18:50:49"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-18 18:50:49"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-18 18:50:49"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-18 18:50:49"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-18 18:50:49"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-18 18:50:49"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-22 10:12:53"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-22 10:12:53"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-22 10:12:53"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-22 10:12:53"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-22 10:12:53"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-22 10:12:53"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 10:13:11"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 10:16:21"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 10:17:47"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-22 10:26:24"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-22 10:26:24"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-22 10:26:24"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-22 10:26:24"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-22 10:26:24"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-22 10:26:24"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 10:34:27"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-22 10:45:40"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-22 10:45:40"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-22 10:45:40"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-22 10:45:40"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-22 10:45:40"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-22 10:45:40"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 10:49:46"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-22 10:58:49"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-22 10:58:49"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-22 10:58:49"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-22 10:58:49"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-22 10:58:49"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-22 10:58:49"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 10:59:03"}
+{"level":"info","message":"[PORTAL] Disconnected userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-22 11:00:01"}
+{"level":"info","message":"[PORTAL] Connect attempt for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-22 11:00:15"}
+{"level":"info","message":"[SCRAPER] Starting full scrape for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-22 11:00:15"}
+{"level":"info","message":"[SCRAPER] Fetching login page","timestamp":"2026-03-22 11:00:15","url":"https://ecampus.psgtech.ac.in/studzone"}
+{"level":"info","message":"[SCRAPER] Posting login","timestamp":"2026-03-22 11:00:16","username":"25PD12"}
+{"cookieCount":1,"finalUrl":"https://ecampus.psgtech.ac.in/studzone/Home/Menu","level":"info","message":"[SCRAPER] Login success","timestamp":"2026-03-22 11:00:17"}
+{"level":"info","message":"[SCRAPER] Login successful. Fetching all pages in parallel...","timestamp":"2026-03-22 11:00:17"}
+{"level":"info","message":"[SCRAPER] Table 0 headers: course code | course title | lt1 | lt2 | total | conv. total","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Table 0 column map: {\"code\":0,\"subject\":1,\"ca1\":2,\"ca2\":3,\"internalTotal\":4,\"convertedTotal\":5}","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Table 1 headers: course code | course title | t1 | t2 | rt | rt 1 | rt 2 | total | ap | mp/t 1 | mp/t 2 | total | conv. total","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Table 1 column map: {\"code\":0,\"subject\":1,\"ca1\":2,\"ca2\":3,\"internalTotal\":7,\"attendance_points\":8,\"mp_t1\":9,\"mp_t2\":10,\"convertedTotal\":12}","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Marks: 8 subject rows parsed","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Time slots (7): 8.30 - 9.20 | 9.20 - 10.10 | 10.30 - 11.20 | 11.20 - 12.10 | 1.40 - 2.30 | 2.30 - 3.20 | 3.30 - 4.20","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Found 5 day rows in tbody","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Timetable scraped: 34 sessions across 5 days","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER]   Monday: P2(9.20 - 10.10)=DATA STRUCTURES AND ALGORITHMS, P3(10.30 - 11.20)=DATA STRUCTURES  LAB, P4(11.20 - 12.10)=DATA STRUCTURES  LAB[cont], P5(1.40 - 2.30)=DISCRETE STRUCTURES, P6(2.30 - 3.20)=ABSTRACT ALGEBRA, P7(3.30 - 4.20)=THEORY OF PROBABILITY","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER]   Tuesday: P1(8.30 - 9.20)=OBJECT COMPUTING LAB, P2(9.20 - 10.10)=OBJECT COMPUTING LAB[cont], P3(10.30 - 11.20)=DISCRETE STRUCTURES, P4(11.20 - 12.10)=OBJECT ORIENTED PROGRAMMING, P5(1.40 - 2.30)=THEORY OF PROBABILITY, P6(2.30 - 3.20)=DATA STRUCTURES AND ALGORITHMS, P7(3.30 - 4.20)=SEMINAR","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER]   Wednesday: P1(8.30 - 9.20)=PYTHON PROGRAMMING LAB, P2(9.20 - 10.10)=PYTHON PROGRAMMING LAB[cont], P3(10.30 - 11.20)=DATA STRUCTURES AND ALGORITHMS, P4(11.20 - 12.10)=ABSTRACT ALGEBRA, P5(1.40 - 2.30)=OBJECT ORIENTED PROGRAMMING, P6(2.30 - 3.20)=TUTOR WARD MEETING, P7(3.30 - 4.20)=ABSTRACT ALGEBRA","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER]   Thursday: P1(8.30 - 9.20)=ABSTRACT ALGEBRA, P2(9.20 - 10.10)=DISCRETE STRUCTURES, P3(10.30 - 11.20)=THEORY OF PROBABILITY, P4(11.20 - 12.10)=OBJECT ORIENTED PROGRAMMING, P5(1.40 - 2.30)=PYTHON PROGRAMMING LAB, P6(2.30 - 3.20)=PYTHON PROGRAMMING LAB[cont], P7(3.30 - 4.20)=DISCRETE STRUCTURES","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER]   Friday: P1(8.30 - 9.20)=DISCRETE STRUCTURES, P2(9.20 - 10.10)=THEORY OF PROBABILITY, P3(10.30 - 11.20)=DATA STRUCTURES  LAB, P4(11.20 - 12.10)=DATA STRUCTURES  LAB[cont], P5(1.40 - 2.30)=OBJECT COMPUTING LAB, P6(2.30 - 3.20)=OBJECT COMPUTING LAB[cont], P7(3.30 - 4.20)=ABSTRACT ALGEBRA","timestamp":"2026-03-22 11:00:19"}
+{"level":"info","message":"[SCRAPER] Subjects: 9 courses scraped","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[SCRAPER] Exam timetable: 5 exams scraped","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[SCRAPER] Attendance scraping disabled — returning empty array","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[SCRAPER] Parsed: marks=8, timetable=34, subjects=9, exams=5","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[SCRAPER] Synced 34 timetable sessions to DB","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[SCRAPER] Synced 9 subjects to DB","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[SCRAPER] Synced 8 CA marks into subjects","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[SCRAPER] Auto-created 5 exam countdown entries","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"[PORTAL] Connect success for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-22 11:00:20"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-22 16:43:25"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-22 16:43:25"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-22 16:43:25"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-22 16:43:25"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-22 16:43:25"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-22 16:43:25"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 16:43:39"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 16:49:46"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-22 19:43:27"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-22 19:43:27"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-22 19:43:27"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-22 19:43:27"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-22 19:43:27"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-22 19:43:27"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-22 19:43:39"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-31 18:14:01"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-31 18:14:01"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-31 18:14:01"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-31 18:14:01"}
+{"level":"error","message":"MongoDB connection failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017","timestamp":"2026-03-31 18:14:06"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-31 18:31:45"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-31 18:31:45"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-31 18:31:45"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-31 18:31:45"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-31 18:31:45"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-31 18:31:45"}
+{"level":"info","message":"StudyFlow server running on port 5000","timestamp":"2026-03-31 18:31:55"}
+{"level":"info","message":"Frontend URL: http://localhost:5173","timestamp":"2026-03-31 18:31:55"}
+{"level":"info","message":"MongoDB: mongodb://localhost:27017/studyflow","timestamp":"2026-03-31 18:31:55"}
+{"level":"info","message":"[CRON] Portal scrape scheduler started — runs every 4 hours (cron: 0 */4 * * *)","timestamp":"2026-03-31 18:31:55"}
+{"level":"info","message":"MongoDB connected: localhost","timestamp":"2026-03-31 18:31:55"}
+{"level":"info","message":"[SEED] Demo account already exists: demo@studyflow.app","timestamp":"2026-03-31 18:31:55"}
+{"level":"info","message":"User logged in: demo@studyflow.app","timestamp":"2026-03-31 18:32:22"}
+{"level":"info","message":"[PORTAL] Disconnected userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-31 18:33:29"}
+{"level":"info","message":"[PORTAL] Connect attempt for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-31 18:33:57"}
+{"level":"info","message":"[SCRAPER] Starting full scrape for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-31 18:33:57"}
+{"level":"info","message":"[SCRAPER] Fetching login page","timestamp":"2026-03-31 18:33:57","url":"https://ecampus.psgtech.ac.in/studzone"}
+{"level":"info","message":"[SCRAPER] Posting login","timestamp":"2026-03-31 18:33:58","username":"25PW33"}
+{"cookieCount":1,"finalUrl":"https://ecampus.psgtech.ac.in/studzone/Home/Menu","level":"info","message":"[SCRAPER] Login success","timestamp":"2026-03-31 18:33:59"}
+{"level":"info","message":"[SCRAPER] Login successful. Fetching all pages in parallel...","timestamp":"2026-03-31 18:33:59"}
+{"level":"info","message":"[SCRAPER] Table 0 headers: course code | course title | lt1 | lt2 | total | conv. total","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Table 0 column map: {\"code\":0,\"subject\":1,\"ca1\":2,\"ca2\":3,\"internalTotal\":4,\"convertedTotal\":5}","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Table 1 headers: course code | course title | t1 | t2 | rt | rt 1 | rt 2 | total | ap | mp/t 1 | mp/t 2 | total | conv. total","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Table 1 column map: {\"code\":0,\"subject\":1,\"ca1\":2,\"ca2\":3,\"internalTotal\":7,\"attendance_points\":8,\"mp_t1\":9,\"mp_t2\":10,\"convertedTotal\":12}","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Marks: 8 subject rows parsed","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Time slots (7): 8.30 - 9.20 | 9.20 - 10.10 | 10.30 - 11.20 | 11.20 - 12.10 | 1.40 - 2.30 | 2.30 - 3.20 | 3.30 - 4.20","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Found 5 day rows in tbody","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Timetable scraped: 33 sessions across 5 days","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER]   Monday: P1(8.30 - 9.20)=OBJECT COMPUTING LAB, P2(9.20 - 10.10)=OBJECT COMPUTING LAB[cont], P3(10.30 - 11.20)=DATA STRUCTURES AND ALGORITHMS, P4(11.20 - 12.10)=COMPUTER ORGANIZATION, P6(2.30 - 3.20)=LINEAR ALGEBRA, P7(3.30 - 4.20)=OBJECT ORIENTED PROGRAMMING","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER]   Tuesday: P1(8.30 - 9.20)=DATA STRUCTURES  LAB, P2(9.20 - 10.10)=DATA STRUCTURES  LAB[cont], P3(10.30 - 11.20)=LINEAR ALGEBRA, P4(11.20 - 12.10)=DISCRETE STRUCTURES, P5(1.40 - 2.30)=PYTHON PROGRAMMING LAB, P6(2.30 - 3.20)=PYTHON PROGRAMMING LAB[cont], P7(3.30 - 4.20)=DISCRETE STRUCTURES","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER]   Wednesday: P1(8.30 - 9.20)=LINEAR ALGEBRA, P2(9.20 - 10.10)=COMPUTER ORGANIZATION, P3(10.30 - 11.20)=DATA STRUCTURES AND ALGORITHMS, P4(11.20 - 12.10)=DISCRETE STRUCTURES, P5(1.40 - 2.30)=DATA STRUCTURES  LAB, P6(2.30 - 3.20)=DATA STRUCTURES  LAB[cont], P7(3.30 - 4.20)=SEMINAR","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER]   Thursday: P1(8.30 - 9.20)=DISCRETE STRUCTURES, P2(9.20 - 10.10)=OBJECT ORIENTED PROGRAMMING, P3(10.30 - 11.20)=PYTHON PROGRAMMING LAB, P4(11.20 - 12.10)=PYTHON PROGRAMMING LAB[cont], P5(1.40 - 2.30)=DATA STRUCTURES AND ALGORITHMS, P6(2.30 - 3.20)=COMPUTER ORGANIZATION, P7(3.30 - 4.20)=LINEAR ALGEBRA","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER]   Friday: P2(9.20 - 10.10)=LINEAR ALGEBRA, P3(10.30 - 11.20)=OBJECT COMPUTING LAB, P4(11.20 - 12.10)=OBJECT COMPUTING LAB[cont], P5(1.40 - 2.30)=OBJECT ORIENTED PROGRAMMING, P6(2.30 - 3.20)=DISCRETE STRUCTURES, P7(3.30 - 4.20)=TUTOR WARD MEETING","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Subjects: 9 courses scraped","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Exam timetable: 5 exams scraped","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Attendance scraping disabled — returning empty array","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Parsed: marks=8, timetable=33, subjects=9, exams=5","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Synced 33 timetable sessions to DB","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Synced 9 subjects to DB","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Synced 8 CA marks into subjects","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[SCRAPER] Auto-created 5 exam countdown entries","timestamp":"2026-03-31 18:34:02"}
+{"level":"info","message":"[PORTAL] Connect success for userId: 69b59aaaa5f5b5e3259e9410","timestamp":"2026-03-31 18:34:02"}
