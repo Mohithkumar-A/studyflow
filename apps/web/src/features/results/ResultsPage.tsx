@@ -34,7 +34,7 @@ export function ResultsPage() {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex items-center justify-between">
+			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div>
 					<h1 className="text-2xl font-bold text-white">Past Semester Results</h1>
 					<p className="text-sm text-gray-400">Official historical grades synced from eCampus</p>
@@ -63,7 +63,7 @@ export function ResultsPage() {
 								</div>
 							</CardHeader>
 							<div className="overflow-x-auto">
-								<table className="w-full text-left text-sm">
+								<table className="w-full min-w-[540px] text-left text-sm">
 									<thead className="border-b border-gray-800 text-xs text-gray-400">
 										<tr>
 											<th className="py-2 pr-4">Code</th>

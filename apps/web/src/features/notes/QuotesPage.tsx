@@ -86,7 +86,7 @@ export function QuotesPage() {
 				<form onSubmit={handleSubmit((v) => createNote.mutate(v))} className="flex flex-col gap-3 sm:flex-row">
 					<Input placeholder="Write a reminder or goal..." className="flex-1" {...register('text')} />
 					<Input placeholder="Tag (e.g. Exam Prep)" className="sm:w-44" {...register('category')} />
-					<Button type="submit">Pin Note</Button>
+					<Button type="submit" className="w-full sm:w-auto">Pin Note</Button>
 				</form>
 			</Card>
 

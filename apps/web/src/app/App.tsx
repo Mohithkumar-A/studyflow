@@ -4,10 +4,22 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/features/auth/AuthContext';
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute';
+import { PublicOnlyRoute } from '@/features/auth/PublicOnlyRoute';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { SignupPage } from '@/features/auth/SignupPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
+import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
+import { AuthCallbackPage } from '@/features/auth/AuthCallbackPage';
 import { AppLayout } from '@/components/layout/AppLayout';
+
+const OnboardingPage = lazy(() =>
+	import('@/features/onboarding/OnboardingPage').then((m) => ({ default: m.OnboardingPage })),
+);
+const AccountSettingsPage = lazy(() =>
+	import('@/features/settings/AccountSettingsPage').then((m) => ({
+		default: m.AccountSettingsPage,
+	})),
+);
 
 const DashboardPage = lazy(() =>
 	import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })),
@@ -79,9 +91,17 @@ export function App() {
 					<Suspense fallback={<PageLoader />}>
 						<Routes>
 							<Route path="/" element={<Navigate to="/login" replace />} />
-							<Route path="/login" element={<LoginPage />} />
-							<Route path="/signup" element={<SignupPage />} />
-							<Route path="/forgot-password" element={<ForgotPasswordPage />} />
+							<Route element={<PublicOnlyRoute />}>
+								<Route path="/login" element={<LoginPage />} />
+								<Route path="/signup" element={<SignupPage />} />
+								<Route path="/forgot-password" element={<ForgotPasswordPage />} />
+							</Route>
+							<Route path="/reset-password" element={<ResetPasswordPage />} />
+							<Route path="/auth/callback" element={<AuthCallbackPage />} />
+
+							<Route element={<ProtectedRoute requireOnboardingComplete={false} />}>
+								<Route path="/onboarding" element={<OnboardingPage />} />
+							</Route>
 
 							<Route element={<ProtectedRoute />}>
 								<Route element={<AppLayout />}>
@@ -98,6 +118,7 @@ export function App() {
 									<Route path="/dashboard/quotes" element={<QuotesPage />} />
 									<Route path="/dashboard/portal" element={<PortalPage />} />
 									<Route path="/dashboard/results" element={<ResultsPage />} />
+									<Route path="/dashboard/settings" element={<AccountSettingsPage />} />
 								</Route>
 							</Route>
 

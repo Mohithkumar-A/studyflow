@@ -1,6 +1,8 @@
 import type { Database, Json, TypedSupabaseClient } from '@studyflow/database';
 import { calculateDerivedMarks } from '@studyflow/academic-engine';
 import type {
+	AssessmentStatus,
+	CourseType,
 	ScrapedCAMark,
 	ScrapedExam,
 	ScrapedSubject,
@@ -8,21 +10,26 @@ import type {
 	StudentInfo,
 } from '@studyflow/types';
 import type { ParsedSemesterResult } from '../parsers/resultsParser.js';
+import type { OngoingCourseCreditEntry } from '../parsers/legacyCourseParser.js';
 
 export interface ScrapeBundle {
 	caMarks: ScrapedCAMark[];
 	timetable: ScrapedTimetableSession[];
 	subjects: ScrapedSubject[];
+	ongoingCredits: OngoingCourseCreditEntry[];
 	examTimetable: ScrapedExam[];
 	studentInfo: StudentInfo;
 	results: { semesters: ParsedSemesterResult[]; cumulativeCGPA: number | null };
 	partialFailures: string[];
 }
 
+function normalizeTitle(str: string): string {
+	return str.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
 /**
  * Idempotently persists scraped portal data into Supabase PostgreSQL.
- * Preserves manual records (source = 'manual') and avoids wiping valid
- * last-known-good data when an individual page fetch failed.
+ * Preserves manual records (source = 'manual') and stores missing ('*') marks as null.
  */
 export async function persistScrapeBundle(
 	supabase: TypedSupabaseClient,
@@ -50,7 +57,7 @@ export async function persistScrapeBundle(
 
 	await supabase.from('portal_snapshots').upsert(snapshotPatch, { onConflict: 'user_id' });
 
-	// 2. Replace portal-only timetable entries (only when timetable fetch succeeded with data)
+	// 2. Replace portal-only timetable entries
 	if (bundle.timetable.length > 0) {
 		await supabase
 			.from('timetable_entries')
@@ -75,13 +82,29 @@ export async function persistScrapeBundle(
 		);
 	}
 
-	// 3. Upsert subjects (preserving manual subjects)
+	// 3. Merge dynamic ongoing-semester credits from /studzone2/AttWfStudCourseSelection.aspx
+	const creditByCode = new Map<string, OngoingCourseCreditEntry>();
+	const creditByTitle = new Map<string, OngoingCourseCreditEntry>();
+	for (const c of bundle.ongoingCredits) {
+		if (c.code) creditByCode.set(c.code.toUpperCase(), c);
+		creditByTitle.set(normalizeTitle(c.title), c);
+	}
+
+	// 4. Upsert subjects (preserving manual subjects)
 	for (const s of bundle.subjects) {
+		const matchedCredit =
+			(s.code ? creditByCode.get(s.code.toUpperCase()) : undefined) ??
+			creditByTitle.get(normalizeTitle(s.name));
+		const credits = matchedCredit?.credits ?? s.credits;
+		const semester = matchedCredit?.semester ?? s.semester ?? 1;
+		const courseType: CourseType =
+			credits === 0 ? 'completion' : s.isLab ? 'lab' : 'theory';
+
 		const { data: existing } = await supabase
 			.from('subjects')
 			.select('id, source')
 			.eq('user_id', userId)
-			.eq('semester', 1)
+			.eq('semester', semester)
 			.eq('code', s.code)
 			.maybeSingle();
 
@@ -89,28 +112,29 @@ export async function persistScrapeBundle(
 			if (existing.source === 'portal') {
 				await supabase
 					.from('subjects')
-					.update({ name: s.name, credits: s.credits, is_lab: s.isLab })
+					.update({ name: s.name, credits, is_lab: s.isLab, course_type: courseType })
 					.eq('id', existing.id);
 			}
 		} else {
 			await supabase.from('subjects').insert({
 				user_id: userId,
-				semester: 1,
+				semester,
 				name: s.name,
 				code: s.code,
-				credits: s.credits,
+				credits,
 				faculty: s.faculty,
 				is_lab: s.isLab,
+				course_type: courseType,
 				source: 'portal',
 			});
 		}
 	}
 
-	// 4. Merge CA marks into assessments
+	// 5. Merge CA marks into assessments (storing null for pending '*' marks, NEVER 0)
 	for (const m of bundle.caMarks) {
 		const { data: subject } = await supabase
 			.from('subjects')
-			.select('id')
+			.select('id, course_type, is_lab, credits')
 			.eq('user_id', userId)
 			.or(m.code ? `code.eq.${m.code},name.eq.${m.subject}` : `name.eq.${m.subject}`)
 			.limit(1)
@@ -118,30 +142,89 @@ export async function persistScrapeBundle(
 
 		if (!subject) continue;
 
+		const courseType: CourseType =
+			subject.course_type ??
+			(subject.credits === 0 ? 'completion' : subject.is_lab || m.type === 'lab' ? 'lab' : 'theory');
+
 		const { data: existingAssessment } = await supabase
 			.from('assessments')
 			.select('*')
 			.eq('subject_id', subject.id)
 			.maybeSingle();
 
-		const nextMarks = {
-			mid1: m.mid1 ?? Number(existingAssessment?.mid1 ?? 0),
-			mid2: m.mid2 ?? Number(existingAssessment?.mid2 ?? 0),
-			tut1: m.tut1 ?? Number(existingAssessment?.tut1 ?? 0),
-			tut2: m.tut2 ?? Number(existingAssessment?.tut2 ?? 0),
-			project: Number(existingAssessment?.project ?? 0),
-			final_exam: Number(existingAssessment?.final_exam ?? 0),
-		};
+		const mid1 = m.ca1 ?? m.mid1 ?? existingAssessment?.mid1 ?? null;
+		const mid2 = m.ca2 ?? m.mid2 ?? existingAssessment?.mid2 ?? null;
+		const tut1 = m.tut1 ?? existingAssessment?.tut1 ?? null;
+		const tut2 = m.tut2 ?? existingAssessment?.tut2 ?? null;
+		const project = m.assignment ?? m.presentation ?? existingAssessment?.project ?? null;
+		const lt1 = courseType === 'lab' ? (m.ca1 ?? m.mid1 ?? existingAssessment?.lt1 ?? null) : null;
+		const lt2 = courseType === 'lab' ? (m.ca2 ?? m.mid2 ?? existingAssessment?.lt2 ?? null) : null;
+		const finalExam = existingAssessment?.final_exam ?? null;
+		const labRemaining = existingAssessment?.lab_remaining ?? null;
 
-		const derived = calculateDerivedMarks(nextMarks);
+		const isTheoryFinalized =
+			courseType === 'theory' &&
+			mid1 !== null &&
+			mid2 !== null &&
+			tut1 !== null &&
+			tut2 !== null &&
+			project !== null;
+		const isLabFinalized = courseType === 'lab' && lt1 !== null && lt2 !== null;
+
+		const anyMarkPresent =
+			mid1 !== null ||
+			mid2 !== null ||
+			tut1 !== null ||
+			tut2 !== null ||
+			project !== null ||
+			lt1 !== null ||
+			lt2 !== null;
+
+		const assessmentStatus: AssessmentStatus =
+			courseType === 'completion'
+				? 'not_applicable'
+				: isTheoryFinalized || isLabFinalized
+					? 'finalized'
+					: anyMarkPresent
+						? 'partial'
+						: 'pending';
+
+		const derived = calculateDerivedMarks(
+			{
+				mid1,
+				mid2,
+				ca1_max: 30,
+				ca2_max: 30,
+				tut1,
+				tut2,
+				project,
+				lt1,
+				lt2,
+				lab_remaining: labRemaining,
+				final_exam: finalExam,
+			},
+			courseType,
+		);
 
 		await supabase.from('assessments').upsert(
 			{
 				user_id: userId,
 				subject_id: subject.id,
-				...nextMarks,
+				mid1,
+				mid2,
+				ca1_max: 30,
+				ca2_max: 30,
+				tut1,
+				tut2,
+				project,
+				lt1,
+				lt2,
+				lab_remaining: labRemaining,
 				assignment: m.assignment,
 				presentation: m.presentation,
+				final_exam: finalExam,
+				official_internal: m.convertedTotal ?? existingAssessment?.official_internal ?? null,
+				assessment_status: assessmentStatus,
 				...derived,
 				source: 'portal',
 			},
@@ -149,7 +232,7 @@ export async function persistScrapeBundle(
 		);
 	}
 
-	// 5. Replace portal-only exam schedules (only when exam fetch returned data)
+	// 6. Replace portal-only exam schedules
 	if (bundle.examTimetable.length > 0) {
 		await supabase
 			.from('exam_schedules')
@@ -172,7 +255,7 @@ export async function persistScrapeBundle(
 		);
 	}
 
-	// 6. Upsert normalized semester results
+	// 7. Upsert normalized semester results
 	if (bundle.results.semesters.length > 0) {
 		for (const sem of bundle.results.semesters) {
 			const { data: semRow } = await supabase
@@ -218,4 +301,3 @@ export async function persistScrapeBundle(
 
 	return recordsFetched;
 }
-

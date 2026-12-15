@@ -4,12 +4,16 @@ import type { SyncJob } from '@studyflow/types';
 import { ECAMPUS_URLS } from '@studyflow/config';
 import type { WorkerEnv } from '../config/env.js';
 import { decryptPortalSecret } from '../security/decrypt.js';
-import { loginToPortal } from '../scrapers/portalAuth.js';
+import { loginLegacyToPortal, loginToPortal } from '../scrapers/portalAuth.js';
 import { parseCAMarksHtml } from '../parsers/marksParser.js';
 import { parseTimetableHtml } from '../parsers/timetableParser.js';
 import { parseSubjectsHtml } from '../parsers/subjectsParser.js';
 import { parseExamTimetableHtml } from '../parsers/examParser.js';
 import { parseResultsHtml } from '../parsers/resultsParser.js';
+import {
+	parseOngoingCourseCreditsHtml,
+	type OngoingCourseCreditEntry,
+} from '../parsers/legacyCourseParser.js';
 import { persistScrapeBundle } from '../services/syncPersister.js';
 
 function computeBackoffSeconds(attempts: number): number {
@@ -65,13 +69,32 @@ export async function processSyncJob(
 			}
 		};
 
-		const [marksHtml, ttHtml, subjHtml, examHtml, resultsHtml] = await Promise.all([
-			safeGet('marks', ECAMPUS_URLS.marks),
-			safeGet('timetable', ECAMPUS_URLS.timetable),
-			safeGet('subjects', ECAMPUS_URLS.subjects),
-			safeGet('examTimetable', ECAMPUS_URLS.testTimetable),
-			safeGet('results', ECAMPUS_URLS.results),
-		]);
+		const [marksHtml, ttHtml, subjHtml, examHtml, resultsHtml, ongoingCredits] =
+			await Promise.all([
+				safeGet('marks', ECAMPUS_URLS.marks),
+				safeGet('timetable', ECAMPUS_URLS.timetable),
+				safeGet('subjects', ECAMPUS_URLS.subjects),
+				safeGet('examTimetable', ECAMPUS_URLS.testTimetable),
+				safeGet('results', ECAMPUS_URLS.results),
+				(async (): Promise<OngoingCourseCreditEntry[]> => {
+					try {
+						const legacyClient = await loginLegacyToPortal(
+							env.ECAMPUS_BASE_URL,
+							username,
+							password,
+							jobLogger,
+						);
+						const resp = await legacyClient.get<string>(
+							`${env.ECAMPUS_BASE_URL}${ECAMPUS_URLS.legacyCourseSelection}`,
+						);
+						return parseOngoingCourseCreditsHtml(resp.data ?? '');
+					} catch (err) {
+						partialFailures.push('legacyCredits');
+						jobLogger.warn({ err }, 'Legacy /studzone2/ credits fetch failed; using fallback');
+						return [];
+					}
+				})(),
+			]);
 
 		const caMarks = parseCAMarksHtml(marksHtml);
 		const ttData = parseTimetableHtml(ttHtml);
@@ -83,6 +106,7 @@ export async function processSyncJob(
 			caMarks,
 			timetable: ttData.sessions,
 			subjects,
+			ongoingCredits,
 			examTimetable,
 			studentInfo: ttData.studentInfo,
 			results,

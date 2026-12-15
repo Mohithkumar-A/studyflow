@@ -19,12 +19,7 @@ export function isPortalSessionExpired(responseUrl = '', html = ''): boolean {
 	);
 }
 
-export async function loginToPortal(
-	baseUrl: string,
-	username: string,
-	password: string,
-	logger: Logger,
-): Promise<PortalAuthSession> {
+function createCookieClient(): { jar: CookieJar; client: AxiosInstance } {
 	const jar = new CookieJar();
 	const client = wrapper(
 		axios.create({
@@ -41,6 +36,16 @@ export async function loginToPortal(
 			},
 		}),
 	);
+	return { jar, client };
+}
+
+export async function loginToPortal(
+	baseUrl: string,
+	username: string,
+	password: string,
+	logger: Logger,
+): Promise<PortalAuthSession> {
+	const { jar, client } = createCookieClient();
 
 	const loginUrl = `${baseUrl}${ECAMPUS_URLS.login}`;
 	logger.info({ loginUrl }, 'Fetching eCampus login page');
@@ -84,3 +89,52 @@ export async function loginToPortal(
 	};
 }
 
+/**
+ * Authenticates against the legacy ASP.NET WebForms /studzone2/ portal
+ * to retrieve exact per-student course credits from AttWfStudCourseSelection.aspx.
+ */
+export async function loginLegacyToPortal(
+	baseUrl: string,
+	username: string,
+	password: string,
+	logger: Logger,
+): Promise<AxiosInstance> {
+	const { client } = createCookieClient();
+	const loginUrl = `${baseUrl}${ECAMPUS_URLS.legacyLogin}`;
+	logger.info({ loginUrl }, 'Fetching legacy /studzone2/ login page');
+
+	const getResp = await client.get<string>(loginUrl);
+	const $ = cheerio.load(getResp.data);
+
+	const val = (name: string): string => {
+		const v = $(`input[name="${name}"]`).val();
+		return typeof v === 'string' ? v : '';
+	};
+
+	const params = new URLSearchParams();
+	params.append('__EVENTTARGET', '');
+	params.append('__EVENTARGUMENT', '');
+	params.append('__LASTFOCUS', '');
+	params.append('__VIEWSTATE', val('__VIEWSTATE'));
+	params.append('__VIEWSTATEGENERATOR', val('__VIEWSTATEGENERATOR'));
+	params.append('__EVENTVALIDATION', val('__EVENTVALIDATION'));
+	params.append('rdolst', 'S');
+	params.append('txtusercheck', username.toUpperCase().trim());
+	params.append('txtpwdcheck', password);
+	params.append('abcd3', val('abcd3'));
+
+	const postResp = await client.post<string>(loginUrl, params.toString(), {
+		headers: {
+			'Content-Type': 'application/x-www-form-urlencoded',
+			Referer: loginUrl,
+			Origin: baseUrl,
+		},
+	});
+
+	const html = postResp.data ?? '';
+	if (html.includes('txtpwdcheck') && html.includes('txtusercheck')) {
+		throw new Error('Legacy /studzone2/ login failed — invalid credentials');
+	}
+
+	return client;
+}

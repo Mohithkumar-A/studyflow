@@ -65,6 +65,7 @@ export function PortalPage() {
 		formState: { errors, isSubmitting },
 	} = useForm<PortalConnectInput>({
 		resolver: zodResolver(portalConnectSchema),
+		defaultValues: { username: '', password: '', consentToStoreCredentials: false },
 	});
 
 	const connectMutation = useMutation({
@@ -111,7 +112,7 @@ export function PortalPage() {
 					</p>
 				</div>
 				{status?.isConnected && (
-					<div className="flex gap-2">
+					<div className="flex flex-wrap gap-2">
 						<Button onClick={() => syncMutation.mutate()} disabled={syncMutation.isPending}>
 							<RefreshCw className="h-4 w-4" />
 							Sync Now
@@ -151,6 +152,20 @@ export function PortalPage() {
 								<p className="mt-1 text-xs text-red-400">{errors.password.message}</p>
 							)}
 						</div>
+						<label className="flex items-start gap-2.5 text-xs text-gray-300 cursor-pointer">
+							<input
+								type="checkbox"
+								className="mt-0.5 h-4 w-4 rounded border-gray-700 bg-gray-950"
+								{...register('consentToStoreCredentials')}
+							/>
+							<span>
+								I consent to StudyFlow encrypting (AES-256-GCM) and storing my eCampus credentials
+								server-side for scheduled academic synchronization.
+							</span>
+						</label>
+						{errors.consentToStoreCredentials && (
+							<p className="text-xs text-red-400">{errors.consentToStoreCredentials.message}</p>
+						)}
 						<Button type="submit" className="w-full" disabled={isSubmitting}>
 							{isSubmitting ? 'Connecting…' : 'Connect & Queue Initial Sync'}
 						</Button>
@@ -189,8 +204,8 @@ export function PortalPage() {
 				) : (
 					<ul className="divide-y divide-gray-800 text-sm">
 						{history.map((h) => (
-							<li key={h.id} className="flex items-center justify-between py-2.5">
-								<div>
+							<li key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+								<div className="min-w-0">
 									<p className="text-gray-200">{h.message}</p>
 									<p className="text-xs text-gray-500">
 										{new Date(h.created_at).toLocaleString()} · {h.duration_ms}ms

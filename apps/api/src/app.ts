@@ -17,9 +17,15 @@ export async function buildApiApp(env: ApiEnv): Promise<FastifyInstance> {
 			redact: {
 				paths: [
 					'req.headers.authorization',
+					'req.headers.cookie',
 					'req.body.password',
+					'req.body.confirmPassword',
 					'req.body.encrypted_password',
 					'*.password',
+					'*.token',
+					'*.access_token',
+					'*.refresh_token',
+					'*.recoveryToken',
 					'*.sessionCookie',
 				],
 				censor: '[REDACTED]',

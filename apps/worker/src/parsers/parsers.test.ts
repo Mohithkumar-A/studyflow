@@ -4,6 +4,7 @@ import { parseSubjectsHtml } from './subjectsParser.js';
 import { parseEcampusDate, parseExamTimetableHtml } from './examParser.js';
 import { parseTimetableHtml } from './timetableParser.js';
 import { parseResultsHtml } from './resultsParser.js';
+import { parseOngoingCourseCreditsHtml } from './legacyCourseParser.js';
 
 describe('eCampus HTML parsers', () => {
 	it('parses CA marks table cleanly', () => {
@@ -76,6 +77,19 @@ describe('eCampus HTML parsers', () => {
 		const res = parseResultsHtml(html);
 		expect(res.semesters).toHaveLength(1);
 		expect(res.cumulativeCGPA).toBe(9);
+	});
+
+	it('parses ongoing course credits from legacy Prettydatagrid3 table', () => {
+		const html = `
+		<table id="Prettydatagrid3">
+			<tr><th>S.No</th><th>Code</th><th>Title</th><th>Type</th><th>Sem</th><th>Status</th><th>Credits</th></tr>
+			<tr><td>1</td><td>23XT31</td><td>Algorithms</td><td>T</td><td>3</td><td>Active</td><td>4</td></tr>
+			<tr><td>2</td><td>23XT39</td><td>Personality Dev</td><td>C</td><td>3</td><td>Active</td><td>0</td></tr>
+		</table>`;
+		const credits = parseOngoingCourseCreditsHtml(html);
+		expect(credits).toHaveLength(2);
+		expect(credits[0]?.credits).toBe(4);
+		expect(credits[1]?.credits).toBe(0);
 	});
 });
 

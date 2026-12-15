@@ -72,7 +72,7 @@ export function TimetablePage() {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex items-center justify-between">
+			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div>
 					<h1 className="text-2xl font-bold text-white">Weekly Timetable</h1>
 					<p className="text-sm text-gray-400">
@@ -85,7 +85,7 @@ export function TimetablePage() {
 				</Button>
 			</div>
 
-			<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 				{DAYS_OF_WEEK.slice(0, 6).map((day) => {
 					const daySessions = entries.filter((e) => e.day === day);
 					return (
@@ -143,7 +143,7 @@ export function TimetablePage() {
 			<Dialog open={open} onOpenChange={setOpen}>
 				<DialogContent title="Add Manual Timetable Session">
 					<form onSubmit={handleSubmit((v) => createEntry.mutate(v))} className="space-y-4">
-						<div className="grid grid-cols-2 gap-3">
+						<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 							<div>
 								<label className="mb-1 block text-xs text-gray-300">Day</label>
 								<select

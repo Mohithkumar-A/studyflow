@@ -1,4 +1,13 @@
 export type RecordSource = 'manual' | 'portal' | 'system';
+export type CourseType = 'theory' | 'lab' | 'completion';
+export type AssessmentStatus =
+	| 'not_conducted'
+	| 'pending'
+	| 'partial'
+	| 'finalized'
+	| 'absent'
+	| 'not_applicable';
+
 export type DayOfWeek =
 	| 'Monday'
 	| 'Tuesday'
@@ -25,17 +34,26 @@ export interface Profile {
 	current_semester: number;
 	portal_connected: boolean;
 	timezone: string;
+	onboarding_completed: boolean;
+	onboarding_completed_at: string | null;
+	primary_goal: string | null;
+	preferred_focus: string | null;
 	created_at: string;
 	updated_at: string;
 }
 
 export interface SubjectMarks {
-	mid1: number;
-	mid2: number;
-	tut1: number;
-	tut2: number;
-	project: number;
-	final_exam: number;
+	mid1: number | null;
+	mid2: number | null;
+	ca1_max: 30 | 40;
+	ca2_max: 30 | 40;
+	tut1: number | null;
+	tut2: number | null;
+	project: number | null;
+	lt1: number | null;
+	lt2: number | null;
+	lab_remaining: number | null;
+	final_exam: number | null;
 }
 
 export interface DerivedMarks {
@@ -53,6 +71,10 @@ export interface Assessment extends SubjectMarks, DerivedMarks {
 	subject_id: string;
 	assignment: number | null;
 	presentation: number | null;
+	official_internal: number | null;
+	official_grade: string | null;
+	official_grade_points: number | null;
+	assessment_status: AssessmentStatus;
 	source: RecordSource;
 	created_at: string;
 	updated_at: string;
@@ -68,6 +90,7 @@ export interface SubjectWithAssessment {
 	credits: number;
 	faculty: string;
 	is_lab: boolean;
+	course_type: CourseType;
 	source: RecordSource;
 	assessment: Assessment | null;
 	created_at: string;
@@ -244,6 +267,7 @@ export interface ScrapedSubject {
 	credits: number;
 	faculty: string;
 	isLab: boolean;
+	semester?: number;
 }
 
 export interface ScrapedExam {
@@ -324,4 +348,3 @@ export interface ProcrastinationInsight {
 	recommendation: string;
 	severity: 'high' | 'medium' | 'low';
 }
-

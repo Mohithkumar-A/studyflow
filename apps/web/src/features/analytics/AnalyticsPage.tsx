@@ -38,7 +38,9 @@ export function AnalyticsPage() {
 
 	const gradeCounts = new Map<string, number>();
 	for (const s of subjects) {
-		const g = s.assessment?.grade ?? 'F';
+		if (s.credits === 0) continue;
+		const status = s.assessment?.assessment_status;
+		const g = status === 'pending' || !s.assessment ? 'Pending' : s.assessment.grade;
 		gradeCounts.set(g, (gradeCounts.get(g) ?? 0) + 1);
 	}
 

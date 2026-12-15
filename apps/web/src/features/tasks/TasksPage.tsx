@@ -104,7 +104,7 @@ export function TasksPage() {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex items-center justify-between">
+			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div>
 					<h1 className="text-2xl font-bold text-white">Tasks</h1>
 					<p className="text-sm text-gray-400">Persisted in Supabase across all your devices</p>
@@ -129,7 +129,7 @@ export function TasksPage() {
 			) : (
 				<Card className="divide-y divide-gray-800 p-0">
 					{tasks.map((task) => (
-						<div key={task.id} className="flex items-center justify-between gap-4 px-5 py-3.5">
+						<div key={task.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5">
 							<div className="flex items-center gap-3 min-w-0">
 								<button
 									type="button"
@@ -198,7 +198,7 @@ export function TasksPage() {
 								<p className="mt-1 text-xs text-red-400">{errors.task_name.message}</p>
 							)}
 						</div>
-						<div className="grid grid-cols-2 gap-3">
+						<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 							<div>
 								<label className="mb-1 block text-xs text-gray-300">Subject</label>
 								<Input placeholder="23XT21" {...register('subject')} />

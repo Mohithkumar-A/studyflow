@@ -184,7 +184,7 @@ export function ProductivityPage() {
 						<CardTitle>Log Study Session Manually</CardTitle>
 					</CardHeader>
 					<form onSubmit={handleSubmit((v) => logSession.mutate(v))} className="space-y-3">
-						<div className="grid grid-cols-2 gap-3">
+						<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 							<Input placeholder="Subject" {...register('subject')} />
 							<Input type="number" min={1} placeholder="Minutes" {...register('duration_minutes')} />
 						</div>
@@ -235,7 +235,7 @@ export function ProductivityPage() {
 						<ul className="space-y-3">
 							{insights.map((ins, i) => (
 								<li key={i} className="rounded-xl border border-gray-800 bg-gray-950/70 p-3">
-									<div className="flex items-center justify-between">
+									<div className="flex flex-wrap items-center justify-between gap-2">
 										<span className="text-sm font-semibold text-white">{ins.title}</span>
 										<Badge variant={ins.severity === 'high' ? 'red' : 'amber'}>
 											{ins.severity}

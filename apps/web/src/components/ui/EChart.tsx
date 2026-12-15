@@ -18,12 +18,17 @@ export function EChart({ option, height = 280, ariaLabel }: EChartProps) {
 		const instance = echarts.init(el, undefined, { renderer: 'canvas' });
 		chartRef.current = instance;
 
-		const observer = new ResizeObserver(() => {
+		const handleResize = () => {
 			instance.resize();
-		});
+		};
+		const observer = new ResizeObserver(handleResize);
 		observer.observe(el);
+		window.addEventListener('resize', handleResize);
+		window.addEventListener('orientationchange', handleResize);
 
 		return () => {
+			window.removeEventListener('resize', handleResize);
+			window.removeEventListener('orientationchange', handleResize);
 			observer.disconnect();
 			instance.dispose();
 			chartRef.current = null;

@@ -133,8 +133,8 @@ export function DistractionsPage() {
 
 			<Card className="divide-y divide-gray-800 p-0">
 				{logs.map((l) => (
-					<div key={l.id} className="flex items-center justify-between px-5 py-3 text-sm">
-						<div>
+					<div key={l.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm sm:px-5">
+						<div className="min-w-0">
 							<span className="font-medium text-white">{l.category}</span>
 							<span className="ml-2 text-xs text-gray-500">
 								{new Date(l.logged_at).toLocaleDateString()}

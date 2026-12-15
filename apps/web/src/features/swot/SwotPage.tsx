@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { generateSwotReport } from '@studyflow/academic-engine';
+import { evaluateCourse, generateSwotReport } from '@studyflow/academic-engine';
+import type { CourseType } from '@studyflow/types';
 import { supabase } from '@/lib/supabase';
 import { queryKeys } from '@/lib/queryKeys';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -11,7 +12,7 @@ export function SwotPage() {
 	const { user } = useAuth();
 	const userId = user?.id ?? '';
 
-	const { data: subjects = [] } = useQuery({
+	const { data: subjectsData = { swotInputs: [], evaluations: [] } } = useQuery({
 		queryKey: queryKeys.subjects(userId),
 		queryFn: async () => {
 			const [{ data: s }, { data: a }] = await Promise.all([
@@ -19,19 +20,59 @@ export function SwotPage() {
 				supabase.from('assessments').select('*').eq('user_id', userId),
 			]);
 			const aMap = new Map((a ?? []).map((row) => [row.subject_id, row]));
-			return (s ?? []).map((sub) => {
+			const rows = s ?? [];
+
+			const evaluations = rows.map((sub) => {
 				const assess = aMap.get(sub.id);
+				return evaluateCourse({
+					id: sub.id,
+					name: sub.name,
+					code: sub.code,
+					credits: Number(sub.credits),
+					courseType: (sub.course_type ?? 'theory') as CourseType,
+					marks: {
+						mid1: assess?.mid1 ?? null,
+						mid2: assess?.mid2 ?? null,
+						ca1_max: assess?.ca1_max === 40 ? 40 : 30,
+						ca2_max: assess?.ca2_max === 40 ? 40 : 30,
+						tut1: assess?.tut1 ?? null,
+						tut2: assess?.tut2 ?? null,
+						project: assess?.project ?? null,
+						lt1: assess?.lt1 ?? null,
+						lt2: assess?.lt2 ?? null,
+						lab_remaining: assess?.lab_remaining ?? null,
+						final_exam: assess?.final_exam ?? null,
+					},
+				});
+			});
+
+			const swotInputs = rows.map((sub, idx) => {
+				const assess = aMap.get(sub.id);
+				const ev = evaluations[idx];
+				const ca1Max = assess?.ca1_max === 40 ? 40 : 30;
+				const ca2Max = assess?.ca2_max === 40 ? 40 : 30;
 				return {
 					name: sub.name,
-					totalScore: assess ? Number(assess.total_score) : null,
-					grade: assess?.grade ?? 'N/A',
+					totalScore: ev?.normalizedInternalPercent ?? null,
+					grade: ev?.projectedGrade ?? 'N/A',
+					normalizedInternalPercent: ev?.normalizedInternalPercent ?? null,
+					ca1Percent:
+						assess?.mid1 !== null && assess?.mid1 !== undefined
+							? (assess.mid1 / ca1Max) * 100
+							: null,
+					ca2Percent:
+						assess?.mid2 !== null && assess?.mid2 !== undefined
+							? (assess.mid2 / ca2Max) * 100
+							: null,
 				};
 			});
+
+			return { swotInputs, evaluations };
 		},
 		enabled: Boolean(userId),
 	});
 
-	const swot = generateSwotReport(subjects, []);
+	const swot = generateSwotReport(subjectsData.swotInputs, [], subjectsData.evaluations);
 	const hasAny =
 		swot.strengths.length +
 			swot.weaknesses.length +
@@ -42,8 +83,8 @@ export function SwotPage() {
 	const quadrants = [
 		{ title: 'Strengths (>= 80%)', items: swot.strengths, badge: 'green' as const },
 		{ title: 'Opportunities (60% - 79%)', items: swot.opportunities, badge: 'blue' as const },
-		{ title: 'Weaknesses (< 60%)', items: swot.weaknesses, badge: 'amber' as const },
-		{ title: 'Threats (< 50%)', items: swot.threats, badge: 'red' as const },
+		{ title: 'Weaknesses (< 60% / Drop)', items: swot.weaknesses, badge: 'amber' as const },
+		{ title: 'Threats (Risk / Unattainable O)', items: swot.threats, badge: 'red' as const },
 	];
 
 	return (
@@ -51,7 +92,7 @@ export function SwotPage() {
 			<div>
 				<h1 className="text-2xl font-bold text-white">Academic SWOT Analysis</h1>
 				<p className="text-sm text-gray-400">
-					Deterministic strength, weakness, opportunity, and threat breakdown
+					Evidence-based strength, weakness, opportunity, and threat breakdown
 				</p>
 			</div>
 
@@ -95,4 +136,3 @@ export function SwotPage() {
 		</div>
 	);
 }
-

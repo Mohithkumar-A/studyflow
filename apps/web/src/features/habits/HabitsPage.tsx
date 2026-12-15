@@ -96,7 +96,7 @@ export function HabitsPage() {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex items-center justify-between">
+			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div>
 					<h1 className="text-2xl font-bold text-white">Habits &amp; Streaks</h1>
 					<p className="text-sm text-gray-400">Timezone-aware streaks ({today}, Asia/Kolkata)</p>
@@ -114,7 +114,7 @@ export function HabitsPage() {
 					action={<Button onClick={() => setOpen(true)}>Create Habit</Button>}
 				/>
 			) : (
-				<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{habits.map((h) => {
 						const doneToday = h.completions.some(
 							(c) => c.completed_date === today && c.completed,

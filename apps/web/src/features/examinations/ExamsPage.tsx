@@ -72,7 +72,7 @@ export function ExamsPage() {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex items-center justify-between">
+			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div>
 					<h1 className="text-2xl font-bold text-white">Exam Countdown</h1>
 					<p className="text-sm text-gray-400">CA tests from eCampus + manual exam schedules</p>
@@ -89,7 +89,7 @@ export function ExamsPage() {
 					description="Sync your eCampus portal or add an upcoming exam manually."
 				/>
 			) : (
-				<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{exams.map((ex) => {
 						const daysLeft = differenceInCalendarDays(parseISO(ex.exam_date), new Date());
 						return (
@@ -105,7 +105,7 @@ export function ExamsPage() {
 										{daysLeft >= 0 ? `${daysLeft}d left` : 'Completed'}
 									</Badge>
 								</div>
-								<div className="flex items-center justify-between">
+								<div className="flex flex-wrap items-center justify-between gap-3">
 									<Badge variant={ex.source === 'portal' ? 'purple' : 'default'}>
 										{ex.source}
 									</Badge>
@@ -133,7 +133,7 @@ export function ExamsPage() {
 							<label className="mb-1 block text-xs text-gray-300">Exam Name</label>
 							<Input placeholder="Semester End Exam — Algorithms" {...register('exam_name')} />
 						</div>
-						<div className="grid grid-cols-2 gap-3">
+						<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 							<div>
 								<label className="mb-1 block text-xs text-gray-300">Date</label>
 								<Input type="date" {...register('exam_date')} />

@@ -13,7 +13,9 @@ import {
 	Radio,
 	Trophy,
 	StickyNote,
+	Settings,
 	LogOut,
+	X,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -35,6 +37,7 @@ const NAV_ITEMS = [
 	{ to: '/dashboard/quotes', icon: StickyNote, label: 'Quotes & Notes' },
 	{ to: '/dashboard/portal', icon: Radio, label: 'eCampus Portal' },
 	{ to: '/dashboard/results', icon: Trophy, label: 'Past Results' },
+	{ to: '/dashboard/settings', icon: Settings, label: 'Account Settings' },
 ];
 
 export function Sidebar({ onClose }: { onClose?: () => void }) {
@@ -59,15 +62,27 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
 	};
 
 	return (
-		<aside className="flex h-full w-60 flex-col border-r border-gray-800 bg-gray-950">
-			<div className="flex items-center gap-2.5 border-b border-gray-800 px-4 py-5">
-				<div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 text-sm font-black text-white">
-					S
+		<aside className="flex h-full w-64 sm:w-60 flex-col border-r border-gray-800 bg-gray-950 pl-[env(safe-area-inset-left)]">
+			<div className="flex items-center justify-between border-b border-gray-800 px-4 py-3.5 lg:py-5">
+				<div className="flex items-center gap-2.5">
+					<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 text-sm font-black text-white">
+						S
+					</div>
+					<span className="text-xl font-bold text-white">StudyFlow</span>
 				</div>
-				<span className="text-xl font-bold text-white">StudyFlow</span>
+				{onClose && (
+					<button
+						type="button"
+						onClick={onClose}
+						aria-label="Close navigation menu"
+						className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-800 hover:text-white lg:hidden"
+					>
+						<X className="h-4 w-4" />
+					</button>
+				)}
 			</div>
 
-			<nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4" aria-label="Main navigation">
+			<nav className="flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-3 lg:py-4" aria-label="Main navigation">
 				{NAV_ITEMS.map(({ to, icon: Icon, label, exact }) => (
 					<NavLink
 						key={to}
@@ -91,7 +106,7 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
 				))}
 			</nav>
 
-			<div className="space-y-2 border-t border-gray-800 px-3 py-4">
+			<div className="space-y-2 border-t border-gray-800 px-3 py-3 lg:py-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
 				<div className="flex items-center gap-2 rounded-xl bg-gray-900 px-3 py-2">
 					<span
 						className={`h-2 w-2 rounded-full ${portalStatus?.isConnected ? 'bg-emerald-500' : 'bg-gray-600'}`}
